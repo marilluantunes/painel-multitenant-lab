@@ -76,6 +76,10 @@ flowchart LR
 
 A comunicação com a API fica em `src/config/api.js`, usando `fetch`. Se uma requisição falhar, o erro é enriquecido com endpoint, status e horário, e a tela exibe o card de erro.
 
+## Documentação
+
+- [Requisitos funcionais e não funcionais](docs/requisitos.md): documento completo de requisitos do projeto, preservado do README original do grupo.
+
 ## Backend
 
 O backend do projeto é um workflow do n8n que expõe uma API REST consumida pelo painel. A URL base é configurável pela variável `VITE_API_BASE_URL`:
