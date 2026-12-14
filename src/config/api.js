@@ -15,13 +15,20 @@ export async function obterArray(caminho) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`Falha ao consultar ${caminho}: HTTP ${response.status}`);
+    const erro = new Error(`Falha ao consultar ${caminho}: HTTP ${response.status}`);
+    erro.status = response.status;
+    erro.caminho = caminho;
+    erro.horario = new Date().toLocaleString("pt-BR");
+    throw erro;
   }
 
   const dados = await response.json();
 
   if (!Array.isArray(dados)) {
-    throw new Error(`Resposta inválida em ${caminho}`);
+    const erro = new Error(`Resposta inválida em ${caminho}`);
+    erro.caminho = caminho;
+    erro.horario = new Date().toLocaleString("pt-BR");
+    throw erro;
   }
 
   return dados;

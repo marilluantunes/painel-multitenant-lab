@@ -58,24 +58,23 @@ export default function Historico() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
-  useEffect(() => {
-    let ativo = true;
-    const dao = new ClienteDAO();
-
-    async function carregar() {
-      try {
-        const dados = await dao.listar();
-        if (ativo) setClientes(dados);
-      } catch (error) {
-        if (ativo) setErro(error.message);
-      } finally {
-        if (ativo) setCarregando(false);
-      }
+  const carregar = useCallback(async () => {
+    setCarregando(true);
+    setErro(null);
+    try {
+      const dao = new ClienteDAO();
+      const dados = await dao.listar();
+      setClientes(dados);
+    } catch (error) {
+      setErro(error);
+    } finally {
+      setCarregando(false);
     }
-
-    carregar();
-    return () => { ativo = false; };
   }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
 
   const clientesParaExibir = selectedClienteId === "all"
     ? clientes
@@ -88,12 +87,11 @@ export default function Historico() {
 
   if (erro) {
     return (
-      <Alert
-        type="error"
-        showIcon
-        message="Erro ao consultar clientes"
-        description={erro}
-        style={{ background: "rgba(239, 68, 68, 0.1)", border: "1px solid rgba(239, 68, 68, 0.3)", color: "#fca5a5" }}
+      <ErroApi
+        titulo="Erro ao consultar a API"
+        descricao="Não conseguimos buscar os clientes agora. Verifique sua conexão e tente de novo."
+        erro={erro}
+        onRetry={carregar}
       />
     );
   }

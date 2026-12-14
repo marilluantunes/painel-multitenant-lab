@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Alert, Card, Spin, Table, Typography, Tag, Divider, Row, Col, Statistic } from "antd";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, Cell, LabelList, CartesianGrid } from "recharts";
 import { BankOutlined, TeamOutlined, DollarOutlined, WarningOutlined } from "@ant-design/icons";
 import UnidadeDAO from "../../objetos/dao/UnidadeDAO.mjs";
+import ErroApi from "../ErroApi.jsx";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -18,26 +19,27 @@ export default function Comparativo() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
-  useEffect(() => {
-    let ativo = true;
-    const dao = new UnidadeDAO();
-    async function carregar() {
-      try {
-        const dados = await dao.listar();
-        if (ativo) setUnidades(dados);
-      } catch (error) {
-        if (ativo) setErro(error.message);
-      } finally {
-        if (ativo) setCarregando(false);
-      }
+  const carregar = useCallback(async () => {
+    setCarregando(true);
+    setErro(null);
+    try {
+      const dao = new UnidadeDAO();
+      const dados = await dao.listar();
+      setUnidades(dados);
+    } catch (error) {
+      setErro(error);
+    } finally {
+      setCarregando(false);
     }
-    carregar();
-    return () => { ativo = false; };
   }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
 
   // CORRIGIDO: 'tip' virou 'description'
   if (carregando) return <Spin description="Carregando comparação..." style={{ display: "block", marginTop: 50 }} />;
-  if (erro) return <Alert type="error" showIcon message="Erro ao consultar unidades" description={erro} />;
+  if (erro) return <ErroApi titulo="Erro ao consultar a API" descricao="Não conseguimos buscar as unidades para a comparação agora. Verifique sua conexão e tente de novo." erro={erro} onRetry={carregar} />;
 
   const dadosGrafico = unidades.map(u => {
     const porte = String(getField(u, "getPorte", "porte")).toLowerCase();

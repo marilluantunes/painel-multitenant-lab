@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Typography, Row, Col, Select, Spin, Alert } from "antd";
 import CardUnidade from "./CardUnidade.jsx";
 import UnidadeDAO from "../../objetos/dao/UnidadeDAO.mjs";
+import ErroApi from "../ErroApi.jsx";
 
 const { Title, Paragraph } = Typography;
 const { Option } = Select;
@@ -15,25 +16,26 @@ export default function VisaoGeral() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
-  useEffect(() => {
-    let ativo = true;
-    const dao = new UnidadeDAO();
-    async function carregar() {
-      try {
-        const dados = await dao.listar();
-        if (ativo) setUnidades(dados);
-      } catch (error) {
-        if (ativo) setErro(error.message);
-      } finally {
-        if (ativo) setCarregando(false);
-      }
+  const carregar = useCallback(async () => {
+    setCarregando(true);
+    setErro(null);
+    try {
+      const dao = new UnidadeDAO();
+      const dados = await dao.listar();
+      setUnidades(dados);
+    } catch (error) {
+      setErro(error);
+    } finally {
+      setCarregando(false);
     }
-    carregar();
-    return () => { ativo = false; };
   }, []);
 
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
   if (carregando) return <Spin description="Carregando unidades..." style={{ display: "block", marginTop: 50 }} />;
-  if (erro) return <Alert type="error" showIcon message="Erro ao carregar unidades" description={erro} />;
+  if (erro) return <ErroApi titulo="Erro ao consultar a API" descricao="Não conseguimos buscar as unidades agora. Verifique sua conexão e tente de novo." erro={erro} onRetry={carregar} />;
 
   const unidadesParaExibir = selectedUnidadeId === "all"
     ? unidades
