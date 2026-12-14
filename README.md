@@ -1,5 +1,8 @@
 # Painel de Inteligência Multi-tenant - Distribuidora Vetor
 
+> **Sobre este repositório:** este é o repositório de continuação pessoal do projeto [painel-multitenant](https://github.com/marilluantunes/painel-multitenant), desenvolvido em grupo no programa Bolsa Futuro Digital, em parceria com a Primora. Todo o histórico de commits da equipe foi preservado aqui, com os créditos de cada integrante. Nesta continuação, eu (Maria Luiza) sigo evoluindo o projeto: corrigi o reload de rotas internas na Vercel e adicionei testes automatizados de validação para as classes de domínio e os DAOs.
+
+
 ## 1. Apresentação do Projeto
 Este projeto foi desenvolvido como parte do Projeto Integrador do programa **Bolsa Futuro Digital (BFD)**, em parceria com a **Primora**. 
 O desafio consiste em criar um painel web para a fictícia **Distribuidora Vetor**, que opera em múltiplas unidades regionais (tenants). O problema de negócio é a dificuldade de comparar o desempenho dessas unidades considerando seus diferentes portes. A solução é uma interface ReactJS que consome dados de uma API REST e apresenta indicadores visuais (saúde da carteira, funil, faturamento) de forma intuitiva.
@@ -8,7 +11,8 @@ O desafio consiste em criar um painel web para a fictícia **Distribuidora Vetor
 O projeto é dividido entre o Frontend hospedado na Vercel e o Backend (Workflow) rodando no n8n. O frontend consome a API REST diretamente, substituindo o uso de arquivos JSON locais.
 
 ### 2.1. Links de Produção
-- **Frontend (Vercel):** [https://painel-multitenant-m6p1.vercel.app](https://painel-multitenant-m6p1.vercel.app)
+- **Frontend (Vercel) — continuação pessoal:** [https://painel-multitenant-lab.vercel.app](https://painel-multitenant-lab.vercel.app)
+- **Frontend (Vercel) — projeto original do grupo:** [https://painel-multitenant-m6p1.vercel.app](https://painel-multitenant-m6p1.vercel.app)
 - **API Backend (n8n):** `https://n8n.incluc0de.com.br/webhook/primora/v1`
   
 ### 2.2. Configuração de Ambiente (Local)
@@ -203,3 +207,10 @@ painel-multitenant/
 - Maria Luiza Antunes (@marilluantunes)
 - Atila Kenoly (@Hirahoshi)
 - Augusto
+
+## Continuação pessoal (painel-multitenant-lab)
+
+Melhorias feitas nesta continuação:
+
+- **Correção do reload na Vercel:** adicionado `vercel.json` com rewrite de todas as rotas para `index.html`, para que recarregar a página em rotas internas (`/visao-geral`, `/comparativo`, `/historico`) não quebre mais o app.
+- **Testes automatizados:** suíte com o testador nativo do Node (`npm test`), cobrindo as classes de domínio (Unidade, Cliente, Evento, RegistroSaúde) e os DAOs (listagem, filtro por unidade e buscas), além dos testes já existentes da camada de API.
