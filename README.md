@@ -50,17 +50,9 @@ Minha contribuição: desenvolvi a visão geral com filtros, a tabela comparativ
 
 ### Fluxo de dados
 
-O fluxo começa quando uma tela carrega: ela pede os dados ao DAO, que faz a requisição à API, organiza a resposta nas classes de domínio e devolve para a tela renderizar. Se a requisição falhar, o DAO sinaliza o erro e a tela exibe o card de erro.
+O fluxo começa quando uma tela carrega: ela pede os dados ao DAO, que faz a requisição à API, organiza a resposta nas classes de domínio e devolve para a tela renderizar. Se algo falhar na requisição (API fora do ar, erro HTTP ou resposta inválida), o erro é sinalizado antes da conversão dos dados e a tela exibe o card de erro.
 
-```mermaid
-flowchart LR
-    TELAS["Telas React<br/>Visão Geral / Comparativo / Histórico"] -->|"1. tela carrega e pede os dados"| DAO["DAOs<br/>UnidadeDAO / ClienteDAO"]
-    DAO -->|"2. requisição GET"| API["API REST (n8n)<br/>GET /unidades<br/>GET /clientes"]
-    API -->|"3. resposta JSON"| DAO
-    DAO -->|"4. dados organizados"| DOM["Classes de domínio<br/>Unidade / Cliente / Evento"]
-    DOM -->|"5. tela renderiza"| TELAS
-    DAO -. "se a requisição falhar" .-> ERRO["Card de erro<br/>tentar novamente + detalhes"]
-```
+![Fluxo de dados](docs/imagens/fluxo-dados.png)
 
 ## Tecnologias
 
