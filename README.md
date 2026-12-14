@@ -1,6 +1,6 @@
 # Painel de Inteligência Multi-tenant - Distribuidora Vetor
 
-> **Sobre este repositório:** este é o repositório de continuação pessoal do projeto [painel-multitenant](https://github.com/marilluantunes/painel-multitenant), desenvolvido em grupo no programa Bolsa Futuro Digital, em parceria com a Primora. Todo o histórico de commits da equipe foi preservado aqui, com os créditos de cada integrante. As melhorias desta continuação estão descritas no final deste README.
+> **Sobre este repositório:* este é o repositório de continuação pessoal do projeto [painel-multitenant](https://github.com/marilluantunes/painel-multitenant), desenvolvido em grupo no programa Bolsa Futuro Digital, em parceria com a Primora. Todo o histórico de commits da equipe foi preservado aqui, com os créditos de cada integrante. Nesta continuação, eu (Maria Luiza) sigo evoluindo o projeto.
 
 
 ## 1. Apresentação do Projeto
@@ -11,7 +11,7 @@ O desafio consiste em criar um painel web para a fictícia **Distribuidora Vetor
 O projeto é dividido entre o Frontend hospedado na Vercel e o Backend (Workflow) rodando no n8n. O frontend consome a API REST diretamente, substituindo o uso de arquivos JSON locais.
 
 ### 2.1. Links de Produção
-- **Frontend (Vercel):** [https://painel-multitenant-lab.vercel.app](https://painel-multitenant-lab.vercel.app)
+- **Frontend (Vercel) - continuação:** [https://painel-multitenant-lab.vercel.app](https://painel-multitenant-lab.vercel.app)
 - **API Backend (n8n):** `https://n8n.incluc0de.com.br/webhook/primora/v1`
   
 ### 2.2. Configuração de Ambiente (Local)
@@ -36,7 +36,7 @@ Se a API não responder ou houver CORS, a interface exibirá mensagem de erro vi
 **O projeto está configurado para funcionar imediatamente com a API padrão do n8n.**
 
 
-## 3. Repositórios do Projeto
+## 3. Repositórios Original do Projeto
 - **GitHub:** [https://github.com/marilluantunes/painel-multitenant](https://github.com/marilluantunes/painel-multitenant)
 
 ## 4. Visão Geral
