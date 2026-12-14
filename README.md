@@ -1,96 +1,35 @@
 # Painel de Inteligência Multi-tenant - Distribuidora Vetor
 
-> **Sobre este repositório:* este é o repositório de continuação pessoal do projeto [painel-multitenant](https://github.com/marilluantunes/painel-multitenant), desenvolvido em grupo no programa Bolsa Futuro Digital, em parceria com a Primora. Todo o histórico de commits da equipe foi preservado aqui, com os créditos de cada integrante. Nesta continuação, eu (Maria Luiza) sigo evoluindo o projeto.
+[![CI](https://github.com/marilluantunes/painel-multitenant-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/marilluantunes/painel-multitenant-lab/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/badge/deploy-Vercel-black?logo=vercel)](https://painel-multitenant-lab.vercel.app)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+
+**Autora da continuação:** Maria Luiza Antunes ([@marilluantunes](https://github.com/marilluantunes))
+
+> **Sobre este repositório:** Este projeto nasceu no repositório [painel-multitenant](https://github.com/marilluantunes/painel-multitenant), desenvolvido em grupo no programa Bolsa Futuro Digital, em parceria com a Primora. Este repositório é a minha continuação pessoal dele: o histórico completo de commits da equipe foi preservado aqui, com os créditos de cada integrante, e as melhorias que fiz depois estão descritas no final deste README.
+
+Painel web criado no Projeto Integrador do programa **Bolsa Futuro Digital (BFD)**, em parceria com a **Primora**, para a fictícia **Distribuidora Vetor**: ele compara o desempenho das unidades regionais da empresa (saúde da carteira, funil de vendas e faturamento) a partir de uma API REST, com indicadores visuais fáceis de ler.
+
+**Aplicação em produção:** [painel-multitenant-lab.vercel.app](https://painel-multitenant-lab.vercel.app)
 
 
-## 1. Apresentação do Projeto
-Este projeto foi desenvolvido como parte do Projeto Integrador do programa **Bolsa Futuro Digital (BFD)**, em parceria com a **Primora**. 
-O desafio consiste em criar um painel web para a fictícia **Distribuidora Vetor**, que opera em múltiplas unidades regionais (tenants). O problema de negócio é a dificuldade de comparar o desempenho dessas unidades considerando seus diferentes portes. A solução é uma interface ReactJS que consome dados de uma API REST e apresenta indicadores visuais (saúde da carteira, funil, faturamento) de forma intuitiva.
+## Telas
 
-## 2. Deploy e Configuração da API 
-O projeto é dividido entre o Frontend hospedado na Vercel e o Backend (Workflow) rodando no n8n. O frontend consome a API REST diretamente, substituindo o uso de arquivos JSON locais.
+**Visão Geral:**
 
-### 2.1. Links de Produção
-- **Frontend (Vercel) - continuação:** [https://painel-multitenant-lab.vercel.app](https://painel-multitenant-lab.vercel.app)
-- **API Backend (n8n):** `https://n8n.incluc0de.com.br/webhook/primora/v1`
-  
-### 2.2. Configuração de Ambiente (Local)
-
-O frontend agora consome a API REST do workflow n8n em vez do arquivo JSON local durante a execução das telas.
-
-Crie um arquivo .env.local na raiz do projeto com:
-
-```env
-VITE_API_BASE_URL=https://n8n.incluc0de.com.br/webhook/primora/v1
-```
-
-
-Endpoints utilizados:
-
-GET /unidades → retorna as unidades
-
-GET /clientes → retorna os clientes e seus eventos/healthSeries
-
-Se a API não responder ou houver CORS, a interface exibirá mensagem de erro visualmente sem quebrar a aplicação.
-
-**O projeto está configurado para funcionar imediatamente com a API padrão do n8n.**
-
-
-## 3. Repositórios Original do Projeto
-- **GitHub:** [https://github.com/marilluantunes/painel-multitenant](https://github.com/marilluantunes/painel-multitenant)
-
-## 4. Visão Geral
-- **Domínio:** Inteligência de dados comerciais e monitoramento de saúde de clientes.
-- **Entidades Principais:** `Unidade` (Tenant) e `Cliente`.
-- **Origem dos Dados:** A aplicação consome dois endpoints REST (GET) fornecidos pela API do n8n, que retornam dados simulados no formato JSON.
-
-## 5. Tecnologias Utilizadas
-- **React 19** (com Vite 7)
-- **JavaScript** (ES6+)
-- **Ant Design 6** (Componentes visuais e Design System)
-- **React Router 7** (Navegação SPA)
-- **Fetch API** (Integração HTTP nativa)
-- **POO e Padrão DAO** (Data Access Object)
-
-## 6. Desafio Atendido e Limitações
-- **Implementado:** Navegação SPA, leitura de dados via API externa, renderização dinâmica de cartões, tabelas, timeline, filtros via `Select`, encapsulamento de dados em Classes e tratamento de erros e carregamento.
-- **Limitações:** A API fornecida é apenas de leitura (GET). Não há persistência de novos dados (POST/PUT/DELETE) nem autenticação real de usuários.
-
-## 7. Requisitos Funcionais (RF)
-| Código | Requisito | Situação |
-| :--- | :--- | :--- |
-| RF01 | Exibir unidades com nome e porte. |  Atendido |
-| RF02 | Apresentar carteira, engajamento e funil. | Atendido |
-| RF03 | Distribuição de saúde da carteira. |  Atendido |
-| RF04 | Filtrar uma unidade. |  Atendido |
-| RF05 | Comparativo proporcional. |  Atendido |
-| RF06 | Ranking / Ordenação. |  Atendido |
-| RF07 | Selecionar cliente e ver eventos. | Atendido |
-| RF08 | Timeline visual de eventos. |  Atendido |
-| RF09 | Métrica em gráfico e tabela. | Atendido |
-| RF10 | Tendência histórica. |  Atendido |
-| RF11 | Tratar ausência de dados. |  Atendido |
-| RF12 | Filtrar/ordenar tabelas. |  Atendido |
-
-## 8. Requisitos Não Funcionais (RNF)
-- **Arquitetura:** Separação clara entre componentes visuais, classes de domínio e DAOs.
-- **Usabilidade:** Componentes do Ant Design garantem consistência e feedback visual (Spinners e Alertas).
-- **Responsividade:** Grid adaptável do Ant Design.
-- **Integração:** Tratamento assíncrono seguro com `try/catch` e verificação de `response.ok`.
-
-## 9. Telas da Aplicação
-
-**Tela 1 - Visão Geral:**
 ![Visão Geral](docs/imagens/desktop/visao-geral.png)
-![Visão Geral](docs/imagens/desktop/card-modelo.png)
 
+![Card detalhado](docs/imagens/desktop/card-modelo.png)
 
-**Tela 2 - Comparativo:**
+**Comparativo:**
+
 ![Comparativo](docs/imagens/desktop/comparativo.png)
-![Comparativo](docs/imagens/desktop/comparativo-grafico-tabela.png)
 
+![Comparativo: gráfico e tabela](docs/imagens/desktop/comparativo-grafico-tabela.png)
 
-**Tela 3 - Histórico de Clientes:**
+**Histórico de Clientes:**
+
 ![Histórico](docs/imagens/desktop/historico.png)
 
 **Tela de erro da API:** quando a API não responde, o painel mostra um card com botão de tentar novamente e detalhes técnicos:
@@ -101,124 +40,98 @@ Se a API não responder ou houver CORS, a interface exibirá mensagem de erro vi
 
 ![Console consumindo a API](docs/imagens/console-api.png)
 
+## Visão Geral
 
-## 10. Integração com API REST
-A integração é feita via `fetch` no arquivo `src/config/api.js`.
-- **GET `/unidades`**: Retorna o array de unidades.
-- **GET `/clientes`**: Retorna o array de clientes com seus eventos aninhados.
+O painel consolida os indicadores das unidades da Distribuidora Vetor em uma interface única: saúde da carteira, funil de vendas, receita e riscos. A navegação é organizada em três telas: Visão Geral (cards por unidade, com filtros), Comparativo (tabela e gráficos lado a lado) e Histórico (linha do tempo de eventos por cliente).
 
-*Tratamento de Erros:* A API é validada com `response.ok`. Se falhar, a camada de DAO lança um erro que é capturado pela interface, acionando o componente `Alert` vermelho na tela.
+A aplicação segue uma arquitetura em camadas: as telas consomem os dados por meio de DAOs (Data Access Objects), que centralizam o acesso à API REST e isolam a interface das regras de comunicação. Quando a API falha, o erro é tratado de forma padronizada e exibido em um card com opção de nova tentativa e detalhes técnicos.
 
+Minha contribuição: desenvolvi a visão geral com filtros, a tabela comparativa, o card detalhado das unidades, a timeline de eventos e a navegação com React Router.
 
+### Fluxo de dados
 
-## 11. Executar localmente
+O fluxo começa quando uma tela carrega: ela pede os dados ao DAO, que faz a requisição à API, organiza a resposta nas classes de domínio e devolve para a tela renderizar. Se a requisição falhar, o DAO sinaliza o erro e a tela exibe o card de erro.
 
-Clone o repositório e entre na pasta do projeto:
+```mermaid
+flowchart LR
+    TELAS["Telas React<br/>Visão Geral / Comparativo / Histórico"] -->|"1. tela carrega e pede os dados"| DAO["DAOs<br/>UnidadeDAO / ClienteDAO"]
+    DAO -->|"2. requisição GET"| API["API REST (n8n)<br/>GET /unidades<br/>GET /clientes"]
+    API -->|"3. resposta JSON"| DAO
+    DAO -->|"4. dados organizados"| DOM["Classes de domínio<br/>Unidade / Cliente / Evento"]
+    DOM -->|"5. tela renderiza"| TELAS
+    DAO -. "se a requisição falhar" .-> ERRO["Card de erro<br/>tentar novamente + detalhes"]
+```
+
+## Tecnologias
+
+| Camada | Tecnologia |
+| --- | --- |
+| Interface | React 19, Vite, JavaScript |
+| Componentes e gráficos | Ant Design, Recharts |
+| Navegação | React Router |
+| Backend | API REST em workflow n8n (`GET /unidades`, `GET /clientes`) |
+| Testes | Testador nativo do Node (`node:test`) |
+| CI | GitHub Actions (testes e build a cada push) |
+| Deploy | Vercel |
+
+A comunicação com a API fica em `src/config/api.js`, usando `fetch`. Se uma requisição falhar, o erro é enriquecido com endpoint, status e horário, e a tela exibe o card de erro.
+
+## Backend
+
+O backend do projeto é um workflow do n8n que expõe uma API REST consumida pelo painel. A URL base é configurável pela variável `VITE_API_BASE_URL`:
+
+| Endpoint | Método | Descrição |
+| --- | --- | --- |
+| `/unidades` | GET | Lista as unidades com métricas de carteira, receita, funil e riscos |
+| `/clientes` | GET | Lista os clientes com eventos e série de saúde |
+
+No front-end, a comunicação fica centralizada em `src/config/api.js` (via `fetch`) e os DAOs consomem esses endpoints, convertendo as respostas JSON nas classes de domínio. Falhas de requisição são tratadas de forma padronizada: o erro carrega endpoint, status e horário, e a interface exibe o card de erro com opção de nova tentativa.
+
+## Como rodar
+
+### Pré-requisitos
+
+- Node.js 20 ou superior
+- npm
+
+### Instalação e execução
 
 ```bash
+# 1. Clone o repositório
 git clone https://github.com/marilluantunes/painel-multitenant-lab.git
 cd painel-multitenant-lab
-```
 
-Instale as dependências e inicie o servidor de desenvolvimento:
-
-```bash
+# 2. Instale as dependências
 npm install
+
+# 3. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-Abra no navegador o endereço informado pelo Vite no terminal. Por padrão, é `http://localhost:5173/`.
+A aplicação abre em `http://localhost:5173` e já consome a API pública do projeto. Para apontar para outra API, crie um arquivo `.env.local` na raiz:
 
-Se o projeto já estiver baixado, execute os comandos a partir da pasta que contém o `package.json`:
+```env
+VITE_API_BASE_URL=https://n8n.incluc0de.com.br/webhook/primora/v1
+```
+
+### Testes
 
 ```bash
-npm install
-npm run dev
+npm test
 ```
 
-## 12. Rotas
+A suíte usa o testador nativo do Node e cobre as validações das classes de domínio, o comportamento dos DAOs (listagem, filtro por unidade e buscas) e a camada de API. O mesmo comando roda no GitHub Actions a cada push, junto com o build de produção.
 
-| Caminho | Tela |
-| --- | --- |
-| `/` | Redireciona para Visão Geral |
-| `/visao-geral` | Indicadores e desempenho das unidades |
-| `/comparativo` | Comparação entre unidades |
-| `/historico` | Histórico de atividades dos clientes|
+### Build de produção
 
-## 13. Comandos disponíveis
-
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento do Vite. |
-| `npm run build` | Gera a versão de produção em `dist/`. |
-| `npm run preview` | Serve localmente a versão de produção já compilada. Execute `npm run build` antes. |
-| `npm run lint` | Analisa o código com Oxlint. |
-
-## 14. Estrutura principal
-
-```text
-painel-multitenant/
-│
-├── docs/
-│   └── imagens/
-│       └── desktop/
-│           ├── card-modelo.png                      # Imagem de referência do modelo dos cartões
-│           ├── comparativo-grafico-tabela.png       # Tela de comparativo com gráficos e tabela
-│           ├── comparativo.png                      # Captura de tela da página de comparativo
-│           ├── historico.png                        # Captura de tela da página de histórico
-│           └── visao-geral.png                      # Captura de tela da página de visão geral
-│
-└── src/
-    ├── App.jsx                 # Configura o BrowserRouter da aplicação
-    ├── main.jsx                # Ponto de entrada do React e importação do Ant Design
-    ├── index.css               # Estilos globais (reset de margens)
-    ├── App.css                 # Estilos adicionais (mantido vazio)
-    │
-    ├── data/
-    │   └── dataset_painel_multitenant.json  # Fonte de dados oficial (JSON)
-    │
-    ├── layout/
-    │   └── MainLayout.jsx       # Estrutura visual compartilhada entre as páginas
-    │
-    ├── routes/
-    │   └── AppRoutes.jsx       # Definição das rotas conectando URLs aos componentes
-    │
-    ├── components/
-    │   ├── visaogeral/
-    │   │   ├── VisaoGeral.jsx      # Tela principal com filtro e mapeamento dos cartões
-    │   │   └── CardUnidade.jsx     # Componente reutilizável (Props) com métricas da unidade
-    │   │
-    │   ├── comparativo/
-    │   │   └── Comparativo.jsx       # Tela com a tabela comparativa
-    │   │
-    │   └── historico/
-    │       └── Historico.jsx       # Tela com a timeline de eventos dos clientes
-    │
-    └── objetos/
-        ├── dominio/
-        │   ├── Unidade.mjs
-        │   ├── Cliente.mjs
-        │   ├── Evento.mjs
-        │   └── RegistroSaude.mjs
-        │
-        └── dao/
-            ├── UnidadeDAO.mjs
-            └── ClienteDAO.mjs
-
+```bash
+npm run build
+npm run preview
 ```
 
+## Minhas melhorias nesta continuação
 
-
-## 15. Equipe
-
-- Maria Luiza Antunes (@marilluantunes)
-- Atila Kenoly (@Hirahoshi)
-- Augusto
-
-## Continuação pessoal (painel-multitenant-lab)
-
-Melhorias feitas nesta continuação:
-
-- **Correção do reload na Vercel:** adicionado `vercel.json` com rewrite de todas as rotas para `index.html`, para que recarregar a página em rotas internas (`/visao-geral`, `/comparativo`, `/historico`) não quebre mais o app.
-- **Testes automatizados:** suíte com o testador nativo do Node (`npm test`), cobrindo as classes de domínio (Unidade, Cliente, Evento, RegistroSaúde) e os DAOs (listagem, filtro por unidade e buscas), além dos testes já existentes da camada de API.
-- **Tela de erro da API:** o aviso vermelho de erro foi substituído por um card com mensagem amigável, botão "Tentar novamente" (busca de novo sem recarregar a página) e detalhes técnicos recolhíveis (endpoint, status HTTP, mensagem e horário).
+- **Reload corrigido na Vercel:** rotas internas como `/visao-geral` agora carregam direto, sem erro 404.
+- **Testes automatizados:** suíte com o testador nativo do Node (`npm test`), cobrindo as validações dos dados e o consumo da API.
+- **CI no GitHub Actions:** testes e build rodam a cada push.
+- **Tela de erro da API:** card com botão de tentar novamente e detalhes técnicos recolhíveis (endpoint, status, mensagem e horário), substituindo o aviso vermelho antigo.
