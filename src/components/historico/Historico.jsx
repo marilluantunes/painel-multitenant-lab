@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Card, Tag, Timeline, Typography, Alert, Select, Row, Col, Spin } from "antd";
 import { 
   ShoppingCartOutlined, 
@@ -9,6 +9,7 @@ import {
   InfoCircleOutlined 
 } from "@ant-design/icons";
 import ClienteDAO from "../../objetos/dao/ClienteDAO.mjs";
+import ErroApi from "../ErroApi.jsx";
 
 
 const { Title, Text, Paragraph } = Typography;
