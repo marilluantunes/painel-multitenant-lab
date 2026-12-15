@@ -3,7 +3,7 @@
 [![CI](https://github.com/marilluantunes/painel-multitenant-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/marilluantunes/painel-multitenant-lab/actions/workflows/ci.yml)
 [![Deploy](https://img.shields.io/badge/deploy-Vercel-black?logo=vercel)](https://painel-multitenant-lab.vercel.app)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
 
 **Autora da continuação:** Maria Luiza Antunes ([@marilluantunes](https://github.com/marilluantunes))
 
